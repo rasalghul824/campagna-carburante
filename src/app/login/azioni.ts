@@ -28,13 +28,19 @@ export async function accedi(_prec: StatoAccesso, form: FormData): Promise<Stato
   });
   if (error) {
     // Supabase limita già i tentativi ripetuti; qui diamo solo il messaggio.
-    return { errore: error.status === 429 ? "Troppi tentativi. Riprova tra qualche minuto." : CREDENZIALI_ERRATE };
+    if (error.status === 429) return { errore: "Troppi tentativi. Riprova tra qualche minuto." };
+    if (error.code === "invalid_credentials") return { errore: CREDENZIALI_ERRATE };
+    // Qualsiasi altro errore è un problema del server o della configurazione
+    // (es. chiavi di Supabase sbagliate su Netlify): finisce nei registri, mai la password.
+    console.error(`[accesso] Supabase ha rifiutato l'accesso: ${error.status ?? "-"} ${error.code ?? "-"} ${error.message}`);
+    return { errore: `Accesso non riuscito per un problema del server (${error.code ?? error.status ?? "sconosciuto"}). Avvisa il titolare.` };
   }
 
   // Prima l'attività (sessione appena aperta), poi lo stato che la controlla.
   await segnaAttivita();
   const accesso = await statoAccesso();
   if (accesso.stato !== "ok") {
+    console.error(`[accesso] password giusta ma accesso negato: stato "${accesso.stato}"`);
     await supabase.auth.signOut();
     return { errore: "Questo account non è abilitato. Rivolgiti al titolare." };
   }

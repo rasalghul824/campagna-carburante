@@ -53,6 +53,7 @@ export const statoAccesso = cache(async function statoAccesso(): Promise<StatoAc
     .eq("id", id)
     .maybeSingle();
 
+  if (error) console.error(`[accesso] lettura del profilo non riuscita: ${error.code} ${error.message}`);
   if (error || !profilo || !profilo.attivo) return { stato: "non-abilitato" };
   return {
     stato: "ok",
