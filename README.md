@@ -14,7 +14,7 @@ Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DI
 
 - [x] **Fase 0 · Preparazione:** struttura copiata dal GPL e ripulita, controlli automatici, protezione delle chiavi
 - [x] **Fase 1 · Database:** punti vendita, accessi, tessere, rifornimenti, premi, regole RLS (65 test)
-- [ ] **Fase 2 · Accesso:** nome utente e password, scelta del punto vendita, uscita per inattività
+- [x] **Fase 2 · Accesso:** nome utente e password, scelta del punto vendita, uscita per inattività, cambio password
 - [ ] **Fase 3 · Schermata del dipendente** e prima pubblicazione su Netlify
 - [ ] **Fase 4 · Pannello del titolare**
 - [ ] **Fase 5 · Collaudo e lancio**
@@ -28,6 +28,7 @@ Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DI
 | `npm run test:db` | Test del database (serve PostgreSQL 16, vedi sotto) |
 | `npm run lint` · `npm run typecheck` | Controllo del codice |
 | `npm run build` · `npm run verifica-bundle` | Compila e verifica che nessuna chiave segreta finisca nel browser |
+| `npm run crea-utente -- --nome-utente mario.rossi --nome "Mario Rossi" --ruolo dipendente --punto-vendita "Roma"` | Crea un account (stampa la password provvisoria); il punto vendita si crea se non esiste |
 | `npm run controlla-database` | Controlla che su Supabase sia applicata la migrazione (usa `.env.local`) |
 
 I test del database creano un database temporaneo su un PostgreSQL 16 locale (`DATABASE_URL`, predefinito

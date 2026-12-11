@@ -1,13 +1,45 @@
+import Link from "next/link";
+import { Suspense } from "react";
 import { BONUS_EURO, SOGLIA_LITRI } from "@/lib/dominio/regole";
+import { richiediPuntoVendita } from "@/lib/server/utente";
+import { PulsanteEsci } from "./pulsante-esci";
 
-/** Pagina provvisoria della Fase 0: dalla Fase 2 qui ci saranno accesso e ricerca targa. */
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-3 px-6">
-      <h1 className="text-2xl font-semibold">Campagna Carburante</h1>
-      <p className="text-sm text-zinc-600">
-        {BONUS_EURO} € ogni {SOGLIA_LITRI} litri. App in preparazione.
-      </p>
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-6 py-8">
+      <Suspense fallback={<p className="text-sm text-zinc-500">Caricamento…</p>}>
+        <Benvenuto />
+      </Suspense>
     </main>
+  );
+}
+
+async function Benvenuto() {
+  const { utente, puntoVendita } = await richiediPuntoVendita();
+  return (
+    <>
+      <header className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold">Ciao, {utente.nome}</h1>
+          <p className="text-sm text-zinc-600">
+            {puntoVendita.nome} ·{" "}
+            <Link href="/punto-vendita" className="underline">
+              cambia
+            </Link>
+          </p>
+        </div>
+        <PulsanteEsci />
+      </header>
+
+      <section className="rounded-xl border border-zinc-200 p-4 text-sm text-zinc-600">
+        {BONUS_EURO} € ogni {SOGLIA_LITRI} litri. Qui arriverà l&apos;inserimento di targa e litri (Fase 3).
+      </section>
+
+      <nav className="flex flex-wrap gap-4 text-sm">
+        <Link href="/account" className="underline">
+          Cambia password
+        </Link>
+      </nav>
+    </>
   );
 }

@@ -53,3 +53,26 @@ con rifornimenti, riscossioni e annullamenti casuali.
 **Controprova.** Indebolite una alla volta cinque regole (premio sotto soglia permesso, dipendente in ogni punto
 vendita, niente blocco sulla tessera, premi annullati contati, avanzo perso alla riscossione): ogni volta da 1 a 4
 test rossi. Regole ripristinate: 65 test verdi.
+
+## 11 dicembre 2026 · Fase 2 · Accesso
+
+**Nome utente invece dell'email.** I dipendenti accedono con un nome utente (es. `mario.rossi`). Supabase vuole
+un'email: l'app usa un indirizzo interno `nome@utenti.invalid` (dominio riservato che non riceve posta, RFC 2606);
+nessuna email viene mai inviata. Il nome utente ha le stesse regole nell'app e nel database.
+
+**Ripreso dal GPL senza cambiamenti di sostanza:** niente proxy davanti alle pagine; ogni pagina e azione controlla
+utente, profilo attivo e inattività; il token si rinnova solo in `/sessione` (segnale del browser ogni 4 minuti di
+attività); uscita dopo 20 minuti senza toccare lo schermo (25 lato server); cookie httpOnly; cambio password con
+verifica di quella attuale. Tolta la verifica in due passaggi.
+
+**Punto vendita di oggi.** Dopo l'accesso: se si lavora in un solo punto vendita si entra direttamente; con più punti
+vendita si sceglie da `/punto-vendita`. La scelta sta in un cookie httpOnly di 12 ore, ma vale solo se il punto
+vendita è tra quelli che il database concede all'utente in quel momento (un cookie manomesso o un accesso appena
+tolto non valgono); comunque ogni scrittura è ricontrollata dalle regole RLS.
+
+**Primo titolare e prove:** `npm run crea-utente` (con `--punto-vendita`, che crea il punto vendita se non esiste),
+finché il pannello del titolare (Fase 4) non lo farà dall'app.
+
+**Controprova.** Accettato un punto vendita non concesso; nome utente senza regole: ogni volta un test rosso.
+Prova dell'app avviata: senza accesso `/`, `/punto-vendita` e `/account` portano al login; intestazioni di
+sicurezza presenti.
