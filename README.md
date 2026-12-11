@@ -15,7 +15,7 @@ Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DI
 - [x] **Fase 0 · Preparazione:** struttura copiata dal GPL e ripulita, controlli automatici, protezione delle chiavi
 - [x] **Fase 1 · Database:** punti vendita, accessi, tessere, rifornimenti, premi, regole RLS (65 test)
 - [x] **Fase 2 · Accesso:** nome utente e password, scelta del punto vendita, uscita per inattività, cambio password
-- [ ] **Fase 3 · Schermata del dipendente** e prima pubblicazione su Netlify
+- [x] **Fase 3 · Schermata del dipendente:** targa → litri → Salva, premio con conferma, ultimi movimenti. Pubblicazione: [`docs/PUBBLICAZIONE.md`](docs/PUBBLICAZIONE.md)
 - [ ] **Fase 4 · Pannello del titolare**
 - [ ] **Fase 5 · Collaudo e lancio**
 

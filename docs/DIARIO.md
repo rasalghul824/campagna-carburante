@@ -76,3 +76,25 @@ finché il pannello del titolare (Fase 4) non lo farà dall'app.
 **Controprova.** Accettato un punto vendita non concesso; nome utente senza regole: ogni volta un test rosso.
 Prova dell'app avviata: senza accesso `/`, `/punto-vendita` e `/account` portano al login; intestazioni di
 sicurezza presenti.
+
+## 11 dicembre 2026 · Fase 3 · Schermata del dipendente
+
+**Due passaggi al banco.** Home: targa → **Avanti**. Pagina `/targa/AB123CD`: se in questo punto vendita la tessera
+esiste si vedono litri raccolti, quanto manca ai 600 L, premi maturati e ultimi movimenti, poi litri → **Salva**; se
+non esiste, avviso "Nuova tessera" (con controllo del formato della targa, perché dopo non si cambia) e
+**Crea tessera e salva**. Dopo il salvataggio: **Nuova targa** (cliente successivo) o **Altro rifornimento**.
+
+**Un salvataggio = una chiamata.** L'azione chiama solo `registra_rifornimento`; la pagina si aggiorna con
+`refresh()`. Il codice d'invio si crea nel telefono al primo tocco e resta lo stesso per i tocchi ripetuti: il
+database ne registra uno. (Su http in rete locale `crypto.randomUUID` non esiste: c'è un'alternativa.)
+
+**Premio in due tocchi.** Con 600 L o più compare "Il cliente riscuote N €": il cliente può anche continuare ad
+accumulare; se riscuote, il dipendente tocca e poi **Conferma premio**. Importo e litri tolti li calcola il database.
+
+**Letture in parallelo.** Riepilogo, ultimi rifornimenti e ultimi premi della targa partono insieme.
+
+**Messaggi d'errore.** Le regole del database (es. premio non dovuto) hanno messaggi in italiano e si mostrano così
+come sono; permessi negati e vincoli tecnici diventano frasi comprensibili, con il codice per gli altri casi.
+
+**Errore non più nascosto.** Se la lettura dei punti vendita falliva, la pagina diceva "nessun punto vendita": ora
+l'errore emerge.

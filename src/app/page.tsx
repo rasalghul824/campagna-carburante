@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { BONUS_EURO, SOGLIA_LITRI } from "@/lib/dominio/regole";
 import { richiediPuntoVendita } from "@/lib/server/utente";
 import { PulsanteEsci } from "./pulsante-esci";
+import { RicercaTarga } from "./ricerca-targa";
 
 export default function Home() {
   return (
@@ -31,8 +32,12 @@ async function Benvenuto() {
         <PulsanteEsci />
       </header>
 
-      <section className="rounded-xl border border-zinc-200 p-4 text-sm text-zinc-600">
-        {BONUS_EURO} € ogni {SOGLIA_LITRI} litri. Qui arriverà l&apos;inserimento di targa e litri (Fase 3).
+      <section className="flex flex-col gap-2 rounded-xl border border-zinc-200 p-4">
+        <RicercaTarga />
+        <p className="text-xs text-zinc-500">
+          Spazi e trattini non contano. Se la targa non ha ancora una tessera qui, la crei con il primo rifornimento.
+          Promozione: {BONUS_EURO} € ogni {SOGLIA_LITRI} litri.
+        </p>
       </section>
 
       <nav className="flex flex-wrap gap-4 text-sm">

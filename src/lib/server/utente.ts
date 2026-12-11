@@ -107,7 +107,7 @@ export type Contesto = { utente: Utente; puntoVendita: PuntoVendita | null; amme
 
 /** Utente e punto vendita in uso (letti insieme: un solo giro di attesa). */
 export async function contesto(): Promise<Contesto> {
-  const [utente, ammessi, c] = await Promise.all([richiediUtente(), puntiVenditaAmmessi().catch(() => []), cookies()]);
+  const [utente, ammessi, c] = await Promise.all([richiediUtente(), puntiVenditaAmmessi(), cookies()]);
   const scelto = leggiIdPuntoVendita(c.get(COOKIE_PUNTO_VENDITA)?.value);
   return { utente, ammessi, puntoVendita: puntoVenditaInUso(scelto, ammessi) };
 }
