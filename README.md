@@ -13,7 +13,7 @@ Progetto separato dalla Campagna GPL (altro repository, altro database): ne ripr
 Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DIARIO.md`](docs/DIARIO.md).
 
 - [x] **Fase 0 · Preparazione:** struttura copiata dal GPL e ripulita, controlli automatici, protezione delle chiavi
-- [ ] **Fase 1 · Database:** punti vendita, accessi, tessere, rifornimenti, premi, regole RLS
+- [x] **Fase 1 · Database:** punti vendita, accessi, tessere, rifornimenti, premi, regole RLS (65 test)
 - [ ] **Fase 2 · Accesso:** nome utente e password, scelta del punto vendita, uscita per inattività
 - [ ] **Fase 3 · Schermata del dipendente** e prima pubblicazione su Netlify
 - [ ] **Fase 4 · Pannello del titolare**
@@ -28,6 +28,7 @@ Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DI
 | `npm run test:db` | Test del database (serve PostgreSQL 16, vedi sotto) |
 | `npm run lint` · `npm run typecheck` | Controllo del codice |
 | `npm run build` · `npm run verifica-bundle` | Compila e verifica che nessuna chiave segreta finisca nel browser |
+| `npm run controlla-database` | Controlla che su Supabase sia applicata la migrazione (usa `.env.local`) |
 
 I test del database creano un database temporaneo su un PostgreSQL 16 locale (`DATABASE_URL`, predefinito
 `postgres://postgres@localhost:5432/postgres`) e simulano le parti di Supabase che servono
@@ -41,3 +42,8 @@ git config core.hooksPath .githooks
 ```
 
 La seconda riga attiva il controllo che blocca i commit con chiavi dentro. Le chiavi: [`configurazione/LEGGIMI.md`](configurazione/LEGGIMI.md).
+
+## Database
+
+Le migrazioni sono in `supabase/migrations/` e si eseguono **una volta**, in ordine, nell'SQL Editor di Supabase.
+Una migrazione già eseguita non si modifica mai: ogni cambiamento è una migrazione nuova.

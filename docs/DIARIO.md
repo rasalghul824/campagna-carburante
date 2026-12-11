@@ -23,3 +23,33 @@ dall'app GPL sul telefono dei dipendenti.
 
 **Controprova.** Messa di proposito la chiave segreta in un componente del browser: il test sui segreti è diventato
 rosso e `verifica-bundle` ha trovato la chiave nel codice compilato. Tolta, tutto di nuovo verde.
+
+## 11 dicembre 2026 · Fase 1 · Database
+
+**Una migrazione sola, `20261211000001_schema_iniziale.sql`.** Punti vendita, profili con nome utente, accessi
+(dipendente ↔ punto vendita), tessere (unica per targa **e** punto vendita), rifornimenti, premi, registro.
+
+**Il dipendente vede solo i suoi punti vendita.** La funzione `ha_accesso` decide: il titolare tutti, il dipendente
+solo quelli assegnati e attivi. Vale per tessere, rifornimenti, premi e per la vista di riepilogo (regole RLS).
+Punto vendita del rifornimento e del premio li copia il database dalla tessera: non si possono falsificare.
+
+**Targa + litri in un passaggio.** `registra_rifornimento` crea la tessera se manca e salva i litri in un'unica
+chiamata (un solo viaggio verso il database: lezione della lentezza del GPL). Ogni invio porta un codice unico:
+lo stesso invio ripetuto (doppio tocco, rete caduta) restituisce il rifornimento già salvato invece di duplicarlo.
+Due telefoni con la stessa targa nuova nello stesso istante creano una sola tessera.
+
+**Premio calcolato dal database.** `registra_premio` blocca la tessera, calcola quante volte 600 litri interi ci
+sono, consegna 5 € per ciascuna e toglie solo quei litri: l'avanzo resta. Sotto i 600 litri il premio è rifiutato
+(tocca i soldi: blocco, non avviso); due premi simultanei: ne passa uno.
+
+**Data e ora le decide il database** (niente date scritte a mano, quindi niente controlli su date future o vecchie).
+
+**Registro automatico.** Creazione e modifica di punti vendita, accessi, profili e tessere finiscono nel registro
+da sole (trigger), insieme a nuove tessere, premi e annullamenti.
+
+**Stesso calcolo in app e database** (`src/lib/dominio/saldo.ts` e `calcola_riepilogo`): confrontati su 40 tessere
+con rifornimenti, riscossioni e annullamenti casuali.
+
+**Controprova.** Indebolite una alla volta cinque regole (premio sotto soglia permesso, dipendente in ogni punto
+vendita, niente blocco sulla tessera, premi annullati contati, avanzo perso alla riscossione): ogni volta da 1 a 4
+test rossi. Regole ripristinate: 65 test verdi.
