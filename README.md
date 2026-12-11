@@ -17,7 +17,7 @@ Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DI
 - [x] **Fase 2 · Accesso:** nome utente e password, scelta del punto vendita, uscita per inattività, cambio password
 - [x] **Fase 3 · Schermata del dipendente:** targa → litri → Salva, premio con conferma, ultimi movimenti. Pubblicazione: [`docs/PUBBLICAZIONE.md`](docs/PUBBLICAZIONE.md)
 - [x] **Fase 4 · Pannello del titolare:** riepilogo per punto vendita, movimenti con filtri, clienti, punti vendita, personale (crea, assegna, disattiva, nuova password), annullamenti, registro, export per Excel
-- [ ] **Fase 5 · Collaudo e lancio**
+- [ ] **Fase 5 · Collaudo e lancio:** pronti backup con controllo, ripristino (testato), guida al collaudo, bozza di informativa. Restano le prove sul campo: [`docs/COLLAUDO.md`](docs/COLLAUDO.md)
 
 ## Comandi
 
@@ -29,6 +29,8 @@ Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DI
 | `npm run lint` · `npm run typecheck` | Controllo del codice |
 | `npm run build` · `npm run verifica-bundle` | Compila e verifica che nessuna chiave segreta finisca nel browser |
 | `npm run crea-utente -- --nome-utente mario.rossi --nome "Mario Rossi" --ruolo dipendente --punto-vendita "Roma"` | Crea un account (stampa la password provvisoria); il punto vendita si crea se non esiste |
+| `npm run backup` | Copia di sicurezza di tutti i dati, controllata subito (cartella `backup/`, esclusa da GitHub) |
+| `npm run ripristina -- backup/<cartella>` | Prepara il ripristino su un progetto Supabase nuovo |
 | `npm run controlla-database` | Controlla che su Supabase sia applicata la migrazione (usa `.env.local`) |
 
 I test del database creano un database temporaneo su un PostgreSQL 16 locale (`DATABASE_URL`, predefinito

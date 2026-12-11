@@ -13,7 +13,9 @@
     "test:tutti": "vitest run",
     "verifica-bundle": "node scripts/verifica-bundle.mjs",
     "controlla-database": "tsx --env-file-if-exists=.env.local scripts/controlla-database.mts",
-    "crea-utente": "tsx --env-file=.env.local scripts/crea-utente.mts"
+    "crea-utente": "tsx --env-file=.env.local scripts/crea-utente.mts",
+    "backup": "tsx --env-file-if-exists=.env.local scripts/backup.mts",
+    "ripristina": "tsx --env-file-if-exists=.env.local scripts/ripristina.mts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

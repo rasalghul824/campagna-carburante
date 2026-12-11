@@ -125,3 +125,24 @@ reimpostare solo ai dipendenti; la password provvisoria si vede una volta sola.
 
 **Controprova.** Tolto il controllo del titolare da un'azione; usata la chiave segreta in un altro file: ogni volta un
 test rosso. Avviata l'app: senza accesso tutte le pagine del pannello portano al login e l'export risponde 404.
+
+## 11 dicembre 2026 · Fase 5 · Collaudo e lancio
+
+**Backup che si controlla da solo** (ripreso dal GPL): `npm run backup` salva tutte le tabelle (punti vendita e
+accessi compresi) e gli account, poi ricalcola dal backup il saldo di ogni tessera e lo confronta con il database.
+
+**Ripristino provato a ogni modifica.** `npm run ripristina` ricrea gli account con gli stessi id e prepara
+`ripristino.sql`; il test `tests/db/ripristino.test.ts` fa il giro completo e verifica dati e saldi identici, regole
+di nuovo attive, numeri progressivi giusti e che un dipendente ripristinato veda ancora solo il suo punto vendita.
+La prova su un secondo progetto Supabase vero aspetta un posto libero (piano gratuito: 2 progetti attivi).
+
+**Informativa (bozza).** Rispetto al GPL: niente foto né Gemini; i dati sono negli Stati Uniti (Supabase in Ohio,
+Netlify), quindi va indicata la base del trasferimento fuori dall'UE: da verificare con un consulente.
+
+**Collaudo** (`docs/COLLAUDO.md`): una settimana in un solo punto vendita, confronto serale col quaderno, poi gli
+altri punti vendita.
+
+**Prime prove online (11/12, 19:45–20:20):** nessun errore del server; azioni in 0,2–0,6 s; la home a volte 3–4 s
+quando il server si riaccende dopo una pausa (da riguardare con l'uso vero).
+
+**Controprova.** Ripristino senza riattivare i controlli; backup senza confronto dei saldi: ogni volta un test rosso.
