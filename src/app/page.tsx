@@ -41,6 +41,11 @@ async function Benvenuto() {
       </section>
 
       <nav className="flex flex-wrap gap-4 text-sm">
+        {utente.ruolo === "titolare" && (
+          <Link href="/titolare" className="font-medium underline">
+            Pannello del titolare
+          </Link>
+        )}
         <Link href="/account" className="underline">
           Cambia password
         </Link>

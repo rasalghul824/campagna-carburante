@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { contesto } from "@/lib/server/utente";
 import { PulsanteEsci } from "../pulsante-esci";
@@ -46,6 +47,11 @@ async function Scelta() {
             </button>
           ))}
         </form>
+      )}
+      {utente.ruolo === "titolare" && (
+        <Link href="/titolare" className="font-medium underline">
+          Apri il pannello del titolare
+        </Link>
       )}
     </>
   );

@@ -98,3 +98,30 @@ come sono; permessi negati e vincoli tecnici diventano frasi comprensibili, con 
 
 **Errore non più nascosto.** Se la lettura dei punti vendita falliva, la pagina diceva "nessun punto vendita": ora
 l'errore emerge.
+
+## 11 dicembre 2026 · Fase 4 · Pannello del titolare
+
+**Pagine:** `/titolare` (riepilogo: litri di oggi e totali, premi, clienti da premiare, per punto vendita),
+`/titolare/movimenti` (filtri per punto vendita, giorni, targa; annullamento con motivo; export), `/titolare/clienti`
+(tessere, chi ha diritto al premio in cima; export), `/titolare/punti-vendita` (crea, rinomina, disattiva),
+`/titolare/personale` (crea dipendente con i suoi punti vendita, cambia punti vendita, disattiva, nuova password),
+`/titolare/registro` (ultime 300 operazioni con nomi leggibili).
+
+**Totali calcolati dal database.** Migrazione 0002: vista `totali_punti_vendita` (solo lettura, nessun dato
+cambia), con "oggi" secondo il giorno italiano. Rispetta le regole RLS: un dipendente vedrebbe solo i suoi.
+
+**Chiave segreta sul server, usata il meno possibile.** Creare account e reimpostare password richiede la chiave
+segreta di Supabase (su Netlify, come variabile segreta). Si usa solo in `src/lib/server/admin.ts` e solo dalle azioni
+del titolare, dopo `richiediTitolare()`; tutto il resto (punti vendita, accessi, disattivazioni, annullamenti) passa
+dalla sessione del titolare, quindi dalle regole del database e dal registro. Un test statico verifica che ogni azione
+cominci con il controllo del titolare e che la chiave segreta non sia usata altrove. La nuova password si può
+reimpostare solo ai dipendenti; la password provvisoria si vede una volta sola.
+
+**Giorni italiani.** I filtri per data convertono il giorno italiano nell'istante UTC giusto, ora legale compresa
+(testato sul cambio d'ora del 29 marzo 2026).
+
+**Export per Excel** (ripreso dal GPL): separatore ";", virgola decimale, accenti, formule neutralizzate; a blocchi da
+1000 righe, fino a 50.000.
+
+**Controprova.** Tolto il controllo del titolare da un'azione; usata la chiave segreta in un altro file: ogni volta un
+test rosso. Avviata l'app: senza accesso tutte le pagine del pannello portano al login e l'export risponde 404.

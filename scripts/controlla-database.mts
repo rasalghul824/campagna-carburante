@@ -48,6 +48,14 @@ console.log("\nControllo database\n");
   else ok("0001 schema iniziale (punti vendita, tessere, rifornimenti, premi: 5 € ogni 600 L)");
 }
 
+// 0002 · totali per punto vendita (pannello del titolare)
+{
+  const { error } = await db.from("totali_punti_vendita").select("id, litri_oggi, da_premiare").limit(1);
+  if (nonTrovata(error)) ko("Vista dei totali per punto vendita assente", esegui("20261211000002_totali_punti_vendita.sql"));
+  else if (error) ko(`totali_punti_vendita: ${error.message}`, "riprova");
+  else ok("0002 totali per punto vendita");
+}
+
 // Registrazioni pubbliche: devono essere chiuse (gli account li crea solo il titolare).
 {
   const r = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: chiave } }).catch(() => null);

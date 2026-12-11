@@ -16,7 +16,7 @@ Piano completo: [`docs/PIANO.md`](docs/PIANO.md). Decisioni e perché: [`docs/DI
 - [x] **Fase 1 · Database:** punti vendita, accessi, tessere, rifornimenti, premi, regole RLS (65 test)
 - [x] **Fase 2 · Accesso:** nome utente e password, scelta del punto vendita, uscita per inattività, cambio password
 - [x] **Fase 3 · Schermata del dipendente:** targa → litri → Salva, premio con conferma, ultimi movimenti. Pubblicazione: [`docs/PUBBLICAZIONE.md`](docs/PUBBLICAZIONE.md)
-- [ ] **Fase 4 · Pannello del titolare**
+- [x] **Fase 4 · Pannello del titolare:** riepilogo per punto vendita, movimenti con filtri, clienti, punti vendita, personale (crea, assegna, disattiva, nuova password), annullamenti, registro, export per Excel
 - [ ] **Fase 5 · Collaudo e lancio**
 
 ## Comandi

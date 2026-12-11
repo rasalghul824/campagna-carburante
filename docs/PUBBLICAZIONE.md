@@ -22,8 +22,10 @@ Nella stessa pagina, **Add environment variables** (oppure dopo: Project configu
 | `NEXT_PUBLIC_SUPABASE_URL` | come in `.env.local` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | come in `.env.local` (inizia con `sb_publishable_`) |
 
-`SUPABASE_SECRET_KEY` **non** ancora: servirà dalla Fase 4 (pannello del titolare), con la spunta
-**Contains secret values**.
+`SUPABASE_SECRET_KEY` (dalla Fase 4): serve al pannello del titolare per creare i profili dei dipendenti e
+reimpostarne la password. Va inserita con la spunta **Contains secret values**; non finisce mai nel browser
+(lo controllano un test e `npm run verifica-bundle`). L'app la usa solo per creare account e cambiare password,
+e solo dopo aver verificato che chi lo chiede è il titolare.
 
 Premi **Deploy**: la prima build richiede 2–4 minuti.
 
